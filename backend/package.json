@@ -10,6 +10,7 @@
         "test": "jest",
         "prisma:init": "npx prisma init",
         "prisma:generate": "npx prisma generate",
+        "prisma:migrate": "docker compose --profile tools run --rm migrate",
         "start:prod": "npm run build && npm start"
     },
     "keywords": [],

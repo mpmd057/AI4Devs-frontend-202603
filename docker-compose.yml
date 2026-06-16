@@ -9,4 +9,16 @@ services:
       POSTGRES_USER: ${DB_USER}
       POSTGRES_DB: ${DB_NAME}
     ports:
-      - ${DB_PORT}:5432
+      - "127.0.0.1:${DB_PORT}:5432"
+
+  migrate:
+    image: node:20
+    profiles: ["tools"]
+    depends_on:
+      - db
+    volumes:
+      - ./backend:/app
+    working_dir: /app
+    environment:
+      DATABASE_URL: postgresql://${DB_USER}:${DB_PASSWORD}@db:5432/${DB_NAME}
+    command: npx prisma migrate dev
